@@ -60,11 +60,12 @@ Suppose film $i$ has only **one** training rating $r_{ui}$ from viewer $u$. Its 
 $$(p_u p_u^\top + \lambda I_d) q_i = r_{ui} p_u$$
 
 - **Strict Positive Definiteness:** For any nonzero vector $v \in \mathbb{R}^d$, $v^\top (p_u p_u^\top + \lambda I_d) v = (p_u^\top v)^2 + \lambda \|v\|_2^2 > 0$ whenever $\lambda > 0$. Thus the matrix is always invertible and yields a unique solution even with 1 observation.
-- **Closed-Form Direction:** Because $q_i^*$ must lie along $p_u$, substituting $q_i^* = c \, p_u$ gives:
+- **Closed-Form Direction:** Because $q_i^{\ast}$ must lie along $p_u$, substituting $q_i^{\ast} = c \, p_u$ gives:
 
-$$q_i^* = \frac{r_{ui}}{\|p_u\|_2^2 + \lambda} \, p_u$$
+$$q_i^{\ast} = \frac{r_{ui}}{\|p_u\|_2^2 + \lambda} \, p_u$$
 
-- **Why Sparse Films Struggle at High $d$:** The learned vector $q_i^*$ has **zero component** in the $(d - 1)$-dimensional subspace orthogonal to $p_u$. For any other test viewer $v$ whose vector $p_v$ is nearly orthogonal to $p_u$ ($p_v^\top p_u \approx 0$), ALS predicts $p_v^\top q_i^* \approx 0$, causing large prediction errors on infrequent films as $d$ grows.
+- **Why Sparse Films Struggle at High $d$:** The learned vector $q_i^{\ast}$ has **zero component** in the $(d - 1)$-dimensional subspace orthogonal to $p_u$. For any other test viewer $v$ whose vector $p_v$ is nearly orthogonal to $p_u$ ($p_v^\top p_u \approx 0$), ALS predicts $p_v^\top q_i^{\ast} \approx 0$, causing large prediction errors on infrequent films as $d$ grows.
+
 
 ---
 
