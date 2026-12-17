@@ -4,6 +4,26 @@ A from-scratch NumPy implementation of **Alternating Least Squares (ALS) with Ri
 
 ---
 
+## Project Structure
+
+```text
+├── .github/workflows/
+│   └── tests.yml           # Automated pytest CI workflow
+├── src/
+│   ├── als.py              # Dense & sparse closed-form Ridge ALS solvers
+│   ├── data.py             # Leak-free MovieLens loader, cold-start fallbacks, baseline
+│   ├── evaluate.py         # Grid search & frequency-stratified test evaluation
+│   ├── plot_phase2.py      # Half-sweep monotonicity & matrix reconstruction plots
+│   └── demo.py             # Interactive Top-10 movie recommender demo
+├── tests/
+│   └── test_als.py         # 1D hand-check, monotonicity & single-rating unit tests
+├── phase2_convergence.png
+├── phase4_grid_search.png
+└── requirements.txt
+```
+
+---
+
 ## 1. Mathematical Formulation & 1D Analytical Check
 
 We minimize the regularized squared error strictly over observed viewer–film pairs $\Omega$:
@@ -81,7 +101,7 @@ mkdir -p data
 curl -L -o data/ml-100k.zip https://files.grouplens.org/datasets/movielens/ml-100k.zip
 unzip -j data/ml-100k.zip "ml-100k/u1.base" "ml-100k/u1.test" "ml-100k/u.item" -d data/
 
-# Run unit tests (1D hand-check + monotonicity)
+# Run unit tests (1D hand-check, monotonicity & single-rating)
 python -m pytest -v
 
 # Generate Phase 2 convergence plot

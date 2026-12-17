@@ -24,3 +24,20 @@ def test_toy_matrix_monotonicity():
 
     assert len(history) == 1 + 2 * 15
     assert history[-1] < history[0]
+
+
+def test_single_rating_film():
+    """Phase 5: Verify closed-form solution for a film with a single observed rating."""
+    from src.als import update_films
+
+    # 2 viewers, 1 film; only viewer 0 rated the film (r_00 = 4.0)
+    R = np.array([[4.0], [np.nan]])
+    P = np.array([[1.5, -0.5, 2.0], [0.2, 0.8, -1.0]])
+    Q = np.zeros((1, 3))
+    lam = 1.0
+
+    Q_updated = update_films(R, P, Q, lambda_reg=lam)
+
+    p_u = P[0]
+    expected_q = (4.0 / (np.dot(p_u, p_u) + lam)) * p_u
+    assert np.allclose(Q_updated[0], expected_q, atol=1e-10)
