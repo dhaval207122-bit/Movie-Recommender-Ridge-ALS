@@ -71,12 +71,14 @@ $$q_i^* = \frac{r_{ui}}{\|p_u\|_2^2 + \lambda} \, p_u$$
 ## 5. How to Reproduce
 
 ```bash
-conda create -n movie-als python=3.11 numpy pandas matplotlib pytest -y
+conda create -n movie-als python=3.11 -y
 conda activate movie-als
+pip install -r requirements.txt
 
-# Download MovieLens 100K u1.base and u1.test into data/
-curl -L -o data/ml-100k.zip [https://files.grouplens.org/datasets/movielens/ml-100k.zip](https://files.grouplens.org/datasets/movielens/ml-100k.zip)
-unzip -j data/ml-100k.zip "ml-100k/u1.base" "ml-100k/u1.test" -d data/
+# Download MovieLens 100K splits and movie titles into data/
+mkdir -p data
+curl -L -o data/ml-100k.zip https://files.grouplens.org/datasets/movielens/ml-100k.zip
+unzip -j data/ml-100k.zip "ml-100k/u1.base" "ml-100k/u1.test" "ml-100k/u.item" -d data/
 
 # Run unit tests (1D hand-check + monotonicity)
 python -m pytest -v
@@ -86,3 +88,7 @@ python -m src.plot_phase2
 
 # Run Phase 4 grid search and MovieLens 100K evaluation
 python -m src.evaluate
+
+# Run the live interactive recommendation demo
+python -m src.demo
+```
