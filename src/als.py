@@ -75,3 +75,57 @@ def fit_als_dense(
 
     return P, Q, history
 
+def update_viewers_sparse(
+    viewer_ratings: list, P: np.ndarray, Q: np.ndarray, lambda_reg: float
+) -> np.ndarray:
+    """Fix Q, solve the d x d Ridge system for each viewer u using pre-grouped ratings."""
+    d = Q.shape[1]
+    reg_eye = lambda_reg * np.eye(d)
+    for u, (films, ratings) in enumerate(viewer_ratings):
+        if len(films) == 0:
+            P[u] = 0.0
+            continue
+        Q_u = Q[films]
+        A = Q_u.T @ Q_u + reg_eye
+        b = Q_u.T @ ratings
+        P[u] = np.linalg.solve(A, b)
+    return P
+
+
+def update_films_sparse(
+    film_ratings: list, P: np.ndarray, Q: np.ndarray, lambda_reg: float
+) -> np.ndarray:
+    """Fix P, solve the d x d Ridge system for each film i using pre-grouped ratings."""
+    d = P.shape[1]
+    reg_eye = lambda_reg * np.eye(d)
+    for i, (viewers, ratings) in enumerate(film_ratings):
+        if len(viewers) == 0:
+            Q[i] = 0.0
+            continue
+        P_i = P[viewers]
+        A = P_i.T @ P_i + reg_eye
+        b = P_i.T @ ratings
+        Q[i] = np.linalg.solve(A, b)
+    return Q
+
+
+def fit_als_sparse(
+    viewer_ratings: list,
+    film_ratings: list,
+    num_viewers: int,
+    num_films: int,
+    d: int = 5,
+    lambda_reg: float = 5.0,
+    num_sweeps: int = 15,
+    seed: int = 42,
+):
+    """Train Ridge ALS on pre-grouped sparse MovieLens interactions."""
+    rng = np.random.default_rng(seed)
+    P = rng.normal(0.0, 0.1, size=(num_viewers, d))
+    Q = rng.normal(0.0, 0.1, size=(num_films, d))
+
+    for _ in range(num_sweeps):
+        update_viewers_sparse(viewer_ratings, P, Q, lambda_reg)
+        update_films_sparse(film_ratings, P, Q, lambda_reg)
+
+    return P, Q
