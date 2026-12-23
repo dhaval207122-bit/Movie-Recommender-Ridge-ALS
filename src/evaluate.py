@@ -7,7 +7,7 @@ Workflow (strict train / validation / test discipline):
   3. Keep u1.test (20,000 ratings) untouched until hyperparameter selection finishes.
   4. Retrain the Film-Mean Baseline and each d's validation-selected Ridge ALS model on
      100% of u1.base, then evaluate once on u1.test (overall + Few vs. Many training ratings).
-  5. Save validation & stratified test comparison figure to `phase4_grid_search.png`.
+  5. Save validation & stratified test comparison figure to `figures/phase4_grid_search.png`.
 """
 
 from __future__ import annotations
@@ -301,7 +301,8 @@ def run_phase4(
     axes[1].grid(True, axis="y", linestyle="--", alpha=0.5)
 
     plt.tight_layout()
-    output_path = project_root / "phase4_grid_search.png"
+    output_path = project_root / "figures" / "phase4_grid_search.png"
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(output_path, dpi=160)
     print(f"\nSaved Phase 4 evaluation figure to {output_path}")
 

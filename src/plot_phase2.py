@@ -2,7 +2,7 @@
 Phase 2: Toy Matrix Convergence, Monotonicity & Reconstruction Visualisation.
 
 Builds a small incomplete 4x5 ratings matrix, runs dense Ridge ALS across half-sweeps,
-verifies exact agreement with the sparse solver, and saves `phase2_convergence.png`.
+verifies exact agreement with the sparse solver, and saves `figures/phase2_convergence.png`.
 """
 
 from __future__ import annotations
@@ -171,7 +171,7 @@ def main() -> None:
     args = parser.parse_args()
 
     project_root = Path(__file__).resolve().parent.parent
-    generate_phase2_plot(project_root / "phase2_convergence.png", show=args.show)
+    generate_phase2_plot(project_root / "figures" / "phase2_convergence.png", show=args.show)
 
 
 if __name__ == "__main__":

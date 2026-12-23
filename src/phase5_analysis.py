@@ -130,7 +130,7 @@ def run_phase5_analysis(output_path: Path, show: bool = False) -> None:
     print(f"Self-prediction p_u^T q* : {float(np.dot(p_u, q_closed)):.4f} (< {r_ui:.1f}, ridge shrinkage)")
     print(f"Orthogonal viewer pred   : {orth_pred:.2e} (zero signal along {d - 1} orthogonal axes)")
 
-    print_dimension_benefit_by_frequency(output_path.parent)
+    print_dimension_benefit_by_frequency(output_path.resolve().parent.parent)
 
     # 3. Visualise ridge shrinkage and angle sensitivity
     fig, axes = plt.subplots(1, 2, figsize=(12.8, 4.6))
@@ -182,7 +182,7 @@ def main() -> None:
     args = parser.parse_args()
 
     project_root = Path(__file__).resolve().parent.parent
-    run_phase5_analysis(project_root / "phase5_single_rating.png", show=args.show)
+    run_phase5_analysis(project_root / "figures" / "phase5_single_rating.png", show=args.show)
 
 
 if __name__ == "__main__":
